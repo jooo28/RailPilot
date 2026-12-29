@@ -73,7 +73,7 @@ You need the extension **or** the agent for a real booking, never both at once. 
 
 | Part | Status |
 |---|---|
-| Website 1.0.0 | Feature-complete and live at [raillpilot.vercel.app](https://raillpilot.vercel.app). Tested locally and on the live site |
+| Website 1.0.1 | Feature-complete and live at [raillpilot.vercel.app](https://raillpilot.vercel.app). Tested locally and on the live site |
 | Browser extension 1.7.0 | Tested on a copy of the railway site. Not verified on the live site |
 | Python agent | Prototype for people comfortable with a terminal. Tested the same way |
 | Android and Windows **source** | Carries the RailPilot name. Compiles, but has not been run on a device |
