@@ -2,19 +2,36 @@
 
 Needs Android 8 or newer.
 
-> The file here, `RailSeatHelper.apk`, was built before the product was renamed. It is version 1.6.0 and still shows
-> the name Rail Seat Helper and the old look. A RailPilot build needs the Android SDK and the original signing key:
-> run `python android_app/build_apk.py` in `bdrailway_bot`. Without that key, Android won't install it over the old app.
+> **There is no APK to download here.** This repository holds only the source code, in `bdrailway_bot/android_app`. To use the
+> app, build it yourself. The source compiles as RailPilot 1.7.0, but it has not been run on a phone. For booking,
+> the website with the browser extension on a computer is recommended.
+
+## Build it
+
+You need a Windows computer with Python 3.12 or later and Android Studio, which brings the Android SDK and Java.
+The build script uses Windows tools, so it doesn't run on Linux or macOS.
+
+In the `bdrailway_bot` folder:
+
+```powershell
+python android_app/build_apk.py
+```
+
+It writes `RailPilot.apk` into this folder. Git ignores that file.
+
+The first build makes your own signing key in `bdrailway_bot/android_app/build`. Keep `rail_helper_release.jks` and
+`rail_helper_release.password` private and backed up. Android updates the app only if the new copy has the same key.
 
 ## Install
 
-1. Send `RailSeatHelper.apk` to your phone and open it there.
+1. Send the `RailPilot.apk` you built to your phone and open it there.
 2. Android asks to allow installing from that app. Allow it, then press **Install**.
-3. Open **Rail Seat Helper** and allow notifications. Without them you won't hear that seats are held.
+3. Open **RailPilot** and allow notifications. Without them you won't hear that seats are held.
 4. Follow [Set up a booking](../README.md#set-up-a-booking-in-the-extension-or-apps). The first time a booking is waiting, Android asks to let
    the app run in the background. Allow that too.
 
-An older copy is updated in place.
+If the older Rail Seat Helper app is on the phone, Android won't install yours over it, because the signing key is different.
+Uninstall the old app first. That erases its saved trips and sign-in.
 
 ## Use
 

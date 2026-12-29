@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { LOCALES, type Locale } from '@/i18n/config';
 import { dictionary } from '@/i18n/dictionaries';
 
-export const REPO_URL = 'https://github.com/zihad501501/rail-seat-helper';
+export const REPO_URL = 'https://github.com/jooo28/RailPilot';
 export const OFFICIAL_URL = 'https://eticket.railway.gov.bd';
 /** Public address, for links in search results and previews. Vercel supplies its own until one is set. */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL

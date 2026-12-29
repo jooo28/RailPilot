@@ -55,8 +55,8 @@ export const en = {
     getLead: 'The booking happens on your own device. This website is the planner and the control panel.',
     ways: [
       { title: 'Chrome, Brave or Edge', body: 'Add the extension, then connect it to this site. Plan here, and watch the booking here.', action: 'Set up the extension' },
-      { title: 'Windows app', body: 'The same booking tool in its own window. It works by itself, without this website.', action: 'Get the Windows app' },
-      { title: 'Android app', body: 'Keeps working with the screen locked. It works by itself, without this website.', action: 'Get the Android app' },
+      { title: 'Windows app', body: 'The same booking tool in its own window. There is no ready-made file to download. You build it from the source code.', action: 'See how to build it' },
+      { title: 'Android app', body: 'Made to keep working with the screen locked. There is no ready-made file to download. You build it from the source code.', action: 'See how to build it' },
     ],
     practice: 'Rehearse it before the real morning', practiceBody: 'Practice mode runs the whole booking in this page with invented seats. Nothing to install, and the railway is never contacted.',
     footerNote: 'Unofficial and for personal use. Not connected with Bangladesh Railway.',
@@ -177,7 +177,7 @@ export const en = {
     agentCommand: 'Command', copy: 'Copy', copied: 'Copied', code: 'Pairing code', codeHint: '8 digits', pair: 'Pair', paired: 'The agent is paired', unpair: 'Disconnect',
     errUnreachable: 'No agent answered on this computer. Check that it is running. If your browser asks to reach devices on your local network, allow it.', errCode: 'That code is wrong or has expired. Look at the agent’s window for the current one.', errLocked: 'Too many wrong codes. Restart the agent to get a new one.', errOrigin: 'The agent does not allow this website. Start it with the command shown here.',
     practiceTitle: 'Practice mode', practiceBody: 'A rehearsal in this page. Trains come from the timetable. Seats and results are invented, and always marked.',
-    phoneNote: 'On a phone? Use the Android app. Phone browsers cannot run the extension.',
+    phoneNote: 'On a phone? Plan and practise here, then book from a computer. Phone browsers cannot run the extension.',
   },
   privacy: {
     title: 'Privacy', updated: 'What this website stores and sends.',

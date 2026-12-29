@@ -77,7 +77,7 @@ You need the extension **or** the agent for a real booking, never both at once. 
 | Browser extension 1.7.0 | Tested on a copy of the railway site. Not verified on the live site |
 | Python agent | Prototype for people comfortable with a terminal. Tested the same way |
 | Android and Windows **source** | Carries the RailPilot name. Compiles, but has not been run on a device |
-| Android and Windows **ready-made files** | Older 1.6.0 builds, still named **Rail Seat Helper**. They are not RailPilot 1.0.0 and can't connect to the website |
+| Android and Windows **ready-made files** | None. This repository has no APK or EXE to download. You can [build the apps yourself](#android-and-windows-apps) |
 
 ## Features
 
@@ -182,8 +182,7 @@ Choose **one**. The extension is easier and can do more.
 The website's **Connect** page now says **The extension is connected**. To end the link, press **Disconnect** in the same popup.
 
 > [!NOTE]
-> Load the extension from the copy you downloaded here. The website's **Download from GitHub** button currently opens the
-> [upstream project](https://github.com/zihad501501/rail-seat-helper), which may hold an older extension.
+> The website's **Download from GitHub** button downloads this same project as a ZIP. Unzip it first, then load the folder.
 
 #### Option B: Python agent
 
@@ -282,15 +281,18 @@ The dashboard's **Connections** panel shows which tool is in use and whether it 
 
 It ends with **Practice finished**. A striped notice stays on every planner page so practice can't be mistaken for a booking.
 
-### Which app files to use
+### Android and Windows apps
 
-| You want | Use | Version |
+**There is no ready-made app to download.** This repository holds only the source code, with no APK or EXE. Most people should use the
+website with the extension or agent instead.
+
+| App | Source code | How to build it |
 |---|---|---|
-| The current RailPilot | The website with `extension/` or the agent | Website 1.0.0, extension 1.7.0 |
-| The older Android app | `android_app/RailSeatHelper.apk`, see [its guide](android_app/README.md) | 1.6.0, old name and design |
-| The older Windows app | `windows_app/RailSeatHelper.exe`, see [its guide](windows_app/README.md) | 1.6.0, old name and design |
+| Android | `bdrailway_bot/android_app/` | [Android guide](android_app/README.md). Needs a Windows computer with Android Studio |
+| Windows | `bdrailway_bot/windows_app/` | [Windows guide](windows_app/README.md). Needs a Windows computer |
 
-The older apps work by themselves and don't share data with the website.
+The source compiles, but the RailPilot apps have not been run on a phone or a Windows computer. They work by themselves and don't share
+data with the website.
 
 ## Prepare for a journey
 
@@ -315,14 +317,14 @@ The older apps work by themselves and don't share data with the website.
 
 ### Set up a booking in the extension or apps
 
-The extension and the older apps can also be used without the website.
+The extension can also be used without the website. An app you built yourself has the same form.
 
 1. Choose **From**, **To**, the **Journey date** and the time **Tickets open at**.
 2. Press the trains in the order you want them, then the classes.
 3. Choose how many seats, up to 4.
 4. Press **Show seat plan** to see the coaches, and press the seats you want with a few backups.
-5. If you like, save your railway sign-in with **Save for early login**. It is under **Railway sign-in** in the extension, and under
-   **Early login & auto-checkout** in the 1.6.0 apps. You can also sign in on the railway page yourself.
+5. If you like, save your railway sign-in with **Save for early login**, under **Railway sign-in**. You can also sign
+   in on the railway page yourself.
 6. Press **Test** beside **Alert me when it is time to pay**, and check that you see and hear it.
 7. Press **Get ready for opening**, or **Look for seats now** if tickets are on sale.
 
@@ -394,8 +396,8 @@ RailPilot/
 │   ├── android_app/         Android source
 │   ├── windows_app/         Windows source
 │   └── tests/               Python tests
-├── android_app/             Older ready-made Android app (1.6.0)
-├── windows_app/             Older ready-made Windows app (1.6.0)
+├── android_app/             How to build the Android app
+├── windows_app/             How to build the Windows app
 └── docs/screenshots/        Pictures used in this file
 ```
 
