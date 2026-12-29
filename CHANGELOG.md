@@ -38,4 +38,6 @@ New in 1.7.0: `activeTab`, `scripting`, and optional access to the one website b
 ### Not changed
 - How seats are searched for and held. OTP and payment stay with the person.
 - Internal names that saved data and installed copies depend on. They are listed in [ARCHITECTURE.md](ARCHITECTURE.md).
-- The finished Android and Windows files, which are still 1.6.0 with the old name.
+
+### Not included
+- Finished Android and Windows files. The repository has only their source.

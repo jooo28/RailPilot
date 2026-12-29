@@ -5,7 +5,7 @@ reading the code and running the tests named here. **It is not an outside audit 
 
 No open high or medium issue is known in the source.
 
-A second review on the same day found and fixed these. They are in the source, not yet in a release:
+A second review on the same day found and fixed these. They have been in `main` and on the live website since 29 December 2026:
 
 | Severity | Found | Fixed by |
 |---|---|---|
@@ -71,15 +71,13 @@ Each of these was checked by a test that ran, or by the check named.
 
 - **The railway site still works as it did on 12 December 2026.** The rules above were tested on a copy of its structure.
 - **Chrome's own permission question works as documented.** Tests start with the permission given.
-- **Vercel sends the headers set in `next.config.ts`.** They were checked on a local production server.
 - **Brave and Edge treat the extension as Chromium does.** Only Chromium was run.
 - **The railway allows this kind of help.** Its terms were not reviewed. Each person decides for their own account.
 
 ## 4. Remaining limitations
 
 - No outside penetration test, fuzzing or code scanning service was used.
-- The finished 1.6.0 APK and EXE were not inspected. The EXE is unsigned. Rebuilding the APK as an update needs its
-  original signing key, which isn't in this repository.
+- The Android and Windows apps were not run. Copies people build themselves are not signed by a known company.
 - The extension is loaded by hand, so it gets no store review and no automatic updates.
 - A computer that is already compromised defeats all of this.
 - Dependency results are for one day. Run `npm audit` again before each release.

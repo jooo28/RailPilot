@@ -29,9 +29,8 @@ check, a sign-in or the railway's request limits.
 - **The website can't book by itself.** Without the extension or agent it offers planning and practice only.
 - **Phones can plan and practise but can't book through the website**, because mobile Chrome has no extensions. Use the
   Android app. It has its own data and doesn't sync with the website.
-- **The finished Android and Windows files are still 1.6.0**, with the old name and look. Their source has the new name and
-  compiles, but a release needs the original Android signing key, and Windows to run and check it. They don't need the
-  website link, which is the main change in 1.7.0.
+- **There are no finished Android or Windows apps to download**, only their source. It compiles, but nobody has run the
+  apps under the new name. An app you build can't update an older Rail Seat Helper app, because its signing key differs.
 - **The extension isn't in the Chrome Web Store**, so people load it by hand.
 - **The agent is a prototype.** It needs a terminal and Python.
 - **The dashboard checks only the booking tool in use.** The other shows **Not in use**, not whether it is installed.

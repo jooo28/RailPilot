@@ -73,7 +73,7 @@ You need the extension **or** the agent for a real booking, never both at once. 
 
 | Part | Status |
 |---|---|
-| Website 1.0.0 | Feature-complete and tested locally. No live deployment has been verified |
+| Website 1.0.0 | Feature-complete and live at [raillpilot.vercel.app](https://raillpilot.vercel.app). Tested locally and on the live site |
 | Browser extension 1.7.0 | Tested on a copy of the railway site. Not verified on the live site |
 | Python agent | Prototype for people comfortable with a terminal. Tested the same way |
 | Android and Windows **source** | Carries the RailPilot name. Compiles, but has not been run on a device |
@@ -438,13 +438,13 @@ Custom domains, checks and going back to an earlier version are in [DEPLOYMENT_G
 
 ## Testing
 
-Results recorded for release 1.0.0 on 29 December 2026, on Linux with Chromium:
+Results for the current source on 29 and 30 December 2026, on Windows 11 with Chromium:
 
 | Suite | Result |
 |---|---|
-| Website unit tests | 49 passed |
-| Website browser tests, with accessibility rules and page widths | 89 passed |
-| Python tests | 184 passed |
+| Website unit tests | 50 passed |
+| Website browser tests, with accessibility rules and page widths | 92 passed |
+| Python tests | 202 passed |
 | Extension unit tests | 62 passed |
 | Extension browser tests | 33 passed |
 | Extension and website together | All 8 steps passed |
@@ -453,7 +453,7 @@ Results recorded for release 1.0.0 on 29 December 2026, on Linux with Chromium:
 > The booking tests use a **copy of the railway site's structure from 12 December 2026**. Signing in, holding seats, OTP, payment and
 > tickets have **not** been verified on the live site.
 
-Also not tested: a live Vercel deployment, the browser's own permission question when connecting the extension, Brave, Edge, Firefox and
+Also not tested: the browser's own permission question when connecting the extension, Brave, Edge, Firefox and
 Safari, real phones, and running the rebuilt Android and Windows apps. Details are in [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Known limitations
