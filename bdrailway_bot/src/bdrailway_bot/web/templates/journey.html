@@ -661,6 +661,28 @@
 
 {% block scripts %}
 <script>
+    // Text from settings and the server goes through one of these two, never straight into innerHTML.
+    function escapeHtml(text) {
+        const box = document.createElement('div');
+        box.textContent = text;
+        return box.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function makeChip(text, icon, look, onRemove) {
+        const chip = document.createElement('span');
+        chip.className = `badge ${look} text-white py-2 px-3 rounded-pill d-flex align-items-center gap-2`;
+        const picture = document.createElement('i');
+        picture.className = `bi ${icon}`;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn-close btn-close-white';
+        remove.style.fontSize = '0.65rem';
+        remove.setAttribute('aria-label', 'Remove');
+        remove.addEventListener('click', onRemove);
+        chip.append(picture, ` ${text} `, remove);
+        return chip;
+    }
+
     // Update date display with weekday
     function updateDateDisplay() {
         const val = document.getElementById('date').value;
@@ -795,14 +817,7 @@
             container.innerHTML = '';
         } else {
             msg.innerHTML = `Selected Trains (<strong>${selectedList.length}</strong> train${selectedList.length > 1 ? 's' : ''} &bull; Click &times; to remove):`;
-            container.innerHTML = selectedList.map(t => {
-                const escaped = t.replace(/'/g, "\\'");
-                return `<span class="badge bg-success text-white py-2 px-3 rounded-pill d-flex align-items-center gap-2">
-                    <i class="bi bi-train-front"></i> ${t}
-                    <button type="button" class="btn-close btn-close-white" style="font-size: 0.65rem;"
-                            onclick="removeTrain('${escaped}')" aria-label="Remove"></button>
-                </span>`;
-            }).join('');
+            container.replaceChildren(...selectedList.map(t => makeChip(t, 'bi-train-front', 'bg-success', () => removeTrain(t))));
         }
 
         // Update cards highlight and badges in directory grid
@@ -924,7 +939,7 @@
 
         grid.innerHTML = `<div class="text-center py-4 text-muted">
             <div class="spinner-border spinner-border-sm text-success me-2" role="status"></div>
-            Loading Coach ${coach} seat layout...
+            Loading Coach ${escapeHtml(coach)} seat layout...
         </div>`;
 
         try {
@@ -1033,20 +1048,20 @@
             titleAttr = `Click to choose ${seat.seat_number} (${isWindow ? 'Window' : 'Aisle'})`;
         }
 
-        const escapedSeat = seat.seat_number.replace(/'/g, "\\'");
+        const seatName = escapeHtml(seat.seat_number);
 
         return `<button type="button"
             class="btn p-1 d-flex flex-column align-items-center justify-content-center rounded-2 seat-cell-btn ${btnClass}"
             style="width: 48%; min-height: 48px; transition: all 0.15s ease;"
-            id="seat_btn_${seat.seat_number}"
-            title="${titleAttr}"
-            data-seat="${seat.seat_number}"
+            id="seat_btn_${seatName}"
+            title="${escapeHtml(titleAttr)}"
+            data-seat="${seatName}"
             data-window="${isWindow}"
             data-available="${isAvailable}"
-            onclick="toggleSeatSelect('${escapedSeat}', ${isAvailable})">
+            onclick="toggleSeatSelect(this.dataset.seat, ${isAvailable})">
             <div class="d-flex align-items-center gap-1">
                 <i class="bi ${icon}" style="font-size: 0.75rem;"></i>
-                <span class="fw-bold" style="font-size: 0.8rem;">${seat.seat_number}</span>
+                <span class="fw-bold" style="font-size: 0.8rem;">${seatName}</span>
             </div>
             <span class="badge ${badgeClass} mt-1" style="font-size: 0.58rem; padding: 1px 4px;">
                 ${isSelected ? '✓ Choice' : badgeText}
@@ -1092,14 +1107,7 @@
             if (seatList.length === 0) {
                 container.innerHTML = `<span class="text-muted small" id="noSeatsSelectedMsg"><i class="bi bi-info-circle me-1"></i>No seats selected yet. Click on any unbooked seat below.</span>`;
             } else {
-                container.innerHTML = seatList.map(s => {
-                    const esc = s.replace(/'/g, "\\'");
-                    return `<span class="badge bg-primary text-white py-2 px-3 rounded-pill d-flex align-items-center gap-2 shadow-xs">
-                        <i class="bi bi-person-check-fill"></i> ${s}
-                        <button type="button" class="btn-close btn-close-white" style="font-size: 0.65rem;"
-                                onclick="removeSpecificSeat('${esc}')" aria-label="Remove"></button>
-                    </span>`;
-                }).join('');
+                container.replaceChildren(...seatList.map(s => makeChip(s, 'bi-person-check-fill', 'bg-primary shadow-xs', () => removeSpecificSeat(s))));
             }
         }
 

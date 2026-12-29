@@ -29,6 +29,7 @@ export function OpeningClock({ trip, deep, size = 'text-3xl' }: { trip: BookingS
   const now = useNow(1000);
   if (now === null || !trip.date) return null;
   const state = saleState(trip.date, trip.openTime, now);
+  if (state === 'unknown') return null;
   if (state === 'past' || state === 'open') return <p className="flex items-center gap-2.5 text-lg font-medium"><Lamp tone={state === 'past' ? 'bad' : 'good'} live={state === 'open'} />{state === 'past' ? t.home.passed : t.home.onSale}</p>;
   const at = SeatCore.openingTime(trip.date, trip.openTime);
   const quiet = cx('text-sm', deep ? 'text-deep-soft' : 'text-soft');

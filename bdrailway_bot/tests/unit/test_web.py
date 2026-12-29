@@ -14,6 +14,7 @@ from bdrailway_bot.utils.time import now_bd
 from bdrailway_bot.web import app as web
 from bdrailway_bot.web.app import app
 
+BASE = "http://127.0.0.1:8000"
 FUTURE = (now_bd().date() + timedelta(days=5)).isoformat()
 PAST = (now_bd().date() - timedelta(days=5)).isoformat()
 FORM = {
@@ -36,7 +37,7 @@ def fresh_state(monkeypatch):
 
 @pytest.fixture
 def test_client():
-    return TestClient(app)
+    return TestClient(app, base_url=BASE, headers={"Origin": BASE})
 
 
 def save(client, **changes):
@@ -285,3 +286,55 @@ async def test_seat_watch_can_be_stopped(test_client, fresh_state):
     await asyncio.gather(fresh_state.hunting_task, return_exceptions=True)
     assert fresh_state.current_state == "idle"
     assert fresh_state.pending_workflow is None
+
+
+@pytest.mark.parametrize("origin", ["https://evil.example", "http://localhost:3000", "null"])
+def test_other_websites_cannot_change_anything(test_client, tmp_path, monkeypatch, origin):
+    monkeypatch.setattr(web, "CONFIG_PATH", tmp_path / "config.yaml")
+    form = {**FORM, "new_password": "attacker"}
+    reply = test_client.post(
+        "/journey", data=form, headers={"Origin": origin}, follow_redirects=False
+    )
+    assert reply.status_code == 403
+    assert not (tmp_path / "config.yaml").exists()
+    assert not web.SecretManager().get_password(FORM["account_username"])
+    assert test_client.post("/payment/cancel", headers={"Origin": origin}).status_code == 403
+
+
+def test_a_cross_site_request_without_origin_is_refused():
+    client = TestClient(app, base_url=BASE)
+    reply = client.post("/action/search", headers={"Sec-Fetch-Site": "cross-site"})
+    assert reply.status_code == 403
+
+
+@pytest.mark.parametrize(
+    ("host", "status"),
+    [
+        ("127.0.0.1:8000", 200),
+        ("localhost:8000", 200),
+        ("[::1]:8000", 200),
+        ("192.168.0.7:8000", 200),
+        ("evil.example:8000", 403),
+        ("127.0.0.1.evil.example", 403),
+        ("[bad", 403),
+        ("", 403),
+    ],
+)
+def test_only_this_computers_addresses_are_answered(test_client, host, status):
+    """Stops DNS rebinding, where another website's name is pointed at 127.0.0.1."""
+    assert test_client.get("/passengers", headers={"Host": host}).status_code == status
+
+
+def test_security_headers_and_no_api_docs(test_client):
+    for path in ("/", "/journey", "/openapi.json"):
+        headers = test_client.get(path).headers
+        assert "frame-ancestors 'none'" in headers["content-security-policy"]
+        assert headers["x-content-type-options"] == "nosniff"
+        assert headers["referrer-policy"] == "same-origin"
+    assert test_client.get("/docs").status_code == 404
+    assert test_client.get("/openapi.json").status_code == 404
+
+
+def test_files_from_the_cdn_are_checked():
+    base = (web.TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
+    assert base.count("https://cdn.jsdelivr.net/") == base.count('integrity="sha384-') == 3

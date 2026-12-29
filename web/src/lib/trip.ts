@@ -22,11 +22,12 @@ export const withNames = (trip: BookingSettings, companions: string[], saved: Pa
   ...trip, passengers: companions.map((id) => saved.find((p) => p.id === id)?.name ?? '').filter(Boolean).slice(0, trip.seats - 1),
 });
 
-export type SaleState = 'past' | 'open' | 'next' | 'later';
+export type SaleState = 'past' | 'open' | 'next' | 'later' | 'unknown';
 /** Whether a date is likely on sale. The railway decides; this goes by the usual rule. */
 export function saleState(iso: string, openTime: string, now: number): SaleState {
   if (iso < SeatCore.bdDate(now)) return 'past';
   const at = SeatCore.openingTime(iso, openTime);
+  if (Number.isNaN(at)) return 'unknown'; // The opening time is still being typed.
   if (at <= now) return 'open';
   return at - now <= 24 * 60 * SeatCore.MINUTE ? 'next' : 'later';
 }

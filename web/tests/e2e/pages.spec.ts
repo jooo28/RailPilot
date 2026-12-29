@@ -59,6 +59,7 @@ test('pages are sent with a strict set of headers', async ({ request }) => {
   const headers = (await request.get('/en/app')).headers();
   expect(headers['content-security-policy']).toContain("connect-src 'self' http://127.0.0.1:8765");
   expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['content-security-policy']).toContain("script-src-attr 'none'");
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['x-powered-by']).toBeUndefined();
 });

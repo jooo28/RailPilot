@@ -3,7 +3,19 @@
 A self-review of the website, the link between it and the booking tools, and the repository, on 29 December 2026, done by
 reading the code and running the tests named here. **It is not an outside audit or a certification.**
 
-No open high or medium issue is known.
+No open high or medium issue is known in the source.
+
+A second review on the same day found and fixed these. They are in the source, not yet in a release:
+
+| Severity | Found | Fixed by |
+|---|---|---|
+| High | While `bdrail dashboard` was running, any website open in a browser could change its settings, replace the saved railway password and plant a script in its Journey page | Requests from other websites and unknown host names are refused. Saved text is no longer put in as HTML. Security headers |
+| Medium | When a live booking stopped on an unexpected error, `logs/` could receive variable values, including the railway password | Tracebacks no longer show values, and are masked |
+| Low | A failed Telegram message wrote the bot token to the log | Only the status or type of the error is logged |
+| Low | Bootstrap was loaded from a CDN without integrity checks | Integrity hashes |
+| Low | The lowest allowed `jinja2`, `python-multipart` and `python-dotenv` had known vulnerabilities | Higher minimums |
+
+If you used `bdrail agent` with a saved password before this fix, delete the old files in `logs/`.
 
 ## 1. Verified security controls
 
@@ -32,6 +44,9 @@ Each of these was checked by a test that ran, or by the check named.
 - Bodies are limited to 16 KB. Errors don't repeat the input. Phone numbers are masked.
 - Live searches are at least 10 seconds apart, with a pause of 2 minutes or more when the railway asks to slow down.
 
+**Simulation dashboard** (`test_web.py`, `test_logging.py`)
+- Changes are accepted only from the dashboard's own pages, and only under an IP address or `localhost`.
+
 **Booking rules**
 - The tools stop at a security check until a person clears it, and never enter an OTP or pay.
 - `confirm_booking` is never called for the website. Simulated results are marked in the data itself.
@@ -49,7 +64,8 @@ Each of these was checked by a test that ran, or by the check named.
 | Someone using the same browser profile can open the passenger list | Encryption protects the stored files, not an unlocked browser |
 | Someone using the same computer account can recover the extension's saved password | Explained in the README. Leaving it blank is supported |
 | A program on the same computer can fake an allowed address | It still needs the pairing code or token |
-| The simulation dashboard has no sign-in and loads Bootstrap from a CDN without integrity checks | It holds no real bookings. Keep its default address, `127.0.0.1` |
+| The simulation dashboard has no sign-in, and its policy allows inline scripts | Other websites are refused. Keep its default address, `127.0.0.1`: with `--host`, anyone on the network can use it |
+| The lowest allowed `cryptography` and `starlette` have known vulnerabilities | A new install gets current versions, which had none on 29 December 2026 |
 
 ## 3. Unverified assumptions
 

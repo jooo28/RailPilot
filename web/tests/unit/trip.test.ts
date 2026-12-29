@@ -19,7 +19,14 @@ describe('trip rules', () => {
     expect(saleState('2027-01-07', '08:00', NOW)).toBe('open');
     expect(saleState('2027-01-08', '08:00', NOW)).toBe('next');
     expect(saleState('2027-01-20', '08:00', NOW)).toBe('later');
+    expect(saleState('2027-01-20', '', NOW)).toBe('unknown');
     expect(nextOpening(NOW)).toEqual({ date: '2027-01-08', at: Date.parse('2026-12-29T02:00:00Z') });
+  });
+  it('repairs a saved date or time that cannot be shown', () => {
+    const load = (saved: object) => useApp.persist.getOptions().merge!({ trip: { ...trip, ...saved } }, useApp.getState()).trip;
+    for (const date of ['20277-01-08', '2027-13-01', 'junk']) expect(load({ date })).toEqual({ ...trip, date: '' });
+    for (const openTime of ['', '25:00', 'junk']) expect(load({ openTime })).toEqual({ ...trip, openTime: '08:00' });
+    expect(load({ openTime: '08:30' })).toEqual({ ...trip, openTime: '08:30' });
   });
   it('forgets seats and trains that no longer fit', () => {
     expect(changeTrip(trip, { to: 'Sylhet' })).toMatchObject({ trains: [], wanted: [] });

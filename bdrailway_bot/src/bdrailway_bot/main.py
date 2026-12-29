@@ -588,6 +588,11 @@ def dashboard(ctx, host, port):
     from bdrailway_bot.web.app import run_dashboard
 
     console.print(f"[bold green]Dashboard (simulation) at http://{host}:{port}[/bold green]")
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        console.print(
+            "[bold red]Warning:[/bold red] the dashboard has no sign-in. Anyone who can reach "
+            f"{host} can see and change your trip, passengers and saved password."
+        )
     run_dashboard(host=host, port=port, config_path=ctx.obj.config_path)
 
 

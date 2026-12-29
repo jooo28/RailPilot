@@ -70,3 +70,12 @@ def test_redact_preserves_non_sensitive():
 
 def test_redact_phone_without_a_label():
     assert "01712345678" not in redact_sensitive("Logging in as 01712345678 now")
+
+
+def test_redact_quoted_password():
+    assert "hunter2" not in redact_sensitive("{'password': 'hunter2'}")
+
+
+def test_redact_telegram_token():
+    token = "123456789:" + "A" * 35
+    assert "AAAA" not in redact_sensitive(f"https://api.telegram.org/bot{token}/sendMessage")

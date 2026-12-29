@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { bn } from '../../src/i18n/bn';
 import { en } from '../../src/i18n/en';
-import { complaints, returning } from './helpers';
+import { complaints, returning, trip } from './helpers';
 
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('rail-seat-helper') ?? '{}').state);
 
@@ -31,6 +31,38 @@ test('plans a trip from nothing', async ({ page }) => {
   await page.getByRole('button', { name: en.trip.swap }).click();
   await expect(from).toHaveValue('Chattogram');
 });
+
+test('survives a mistyped year and an emptied opening time', async ({ page }) => {
+  const errors = complaints(page);
+  await returning(page, { trip: { ...trip(), openTime: '08:30' } });
+  await page.goto('/en/app/trip');
+  const date = page.locator('input[type=date]');
+  await date.focus();
+  await date.press('Tab');
+  await date.press('Tab');
+  await page.keyboard.type('20277');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.trip.title);
+  expect((await saved(page)).trip.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+  const time = page.locator('input[type=time]');
+  await time.focus();
+  await time.press('Backspace');
+  await expect(page.getByRole('complementary').filter({ hasText: en.trip.summary })).toContainText(en.problems.time);
+  await page.goto('/en/app');
+  await expect(page.getByRole('alert').filter({ hasText: en.error.title })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+for (const [language, words] of [['en', en], ['bn', bn]] as const) {
+  test(`offers the extension download, even over an unreadable saved trip (${language})`, async ({ page }) => {
+    const errors = complaints(page);
+    await returning(page, { trip: { ...trip(), date: '20277-01-08', openTime: '' }, prefs: { engine: 'extension' } });
+    await page.goto(`/${language}/app/connect`);
+    await expect(page.getByRole('link', { name: words.connect.download })).toHaveAttribute('href', /^https:\/\/github\.com\/.+\/main\.zip$/);
+    expect(errors).toEqual([]);
+  });
+}
 
 test('rehearses a booking, and says at every step that it is practice', async ({ page }) => {
   const errors = complaints(page);

@@ -10,11 +10,12 @@ if (protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(hostname)) thro
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+  "script-src-attr 'none'", // No inline event handlers, such as onerror="...", even though inline scripts are allowed.
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self' ${agentOrigin}${dev ? ' ws:' : ''}`,
-  "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", "manifest-src 'self'",
+  "object-src 'none'", "frame-src 'none'", "worker-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", "manifest-src 'self'",
 ].join('; ');
 
 const nextConfig: NextConfig = {
