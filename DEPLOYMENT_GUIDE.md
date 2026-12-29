@@ -5,8 +5,8 @@ browser extension or the Python agent. Vercel can't keep a signed-in browser ope
 
 ## Before you deploy
 
-**Merge the RailPilot pull request into `main` first** (if you use the original repository). The website's **Download from GitHub** button gives people the `main` branch.
-Until the merge, that holds extension 1.6.0, which can't connect to a website.
+The website's **Download from GitHub** button gives people the `main` branch as it is at that moment. Merge and test
+the extension there before you send people to the site.
 
 ## 1. Set up the GitHub repository
 
@@ -14,7 +14,7 @@ If you already have the repository, skip to step 3.
 
 1. On GitHub, press **+ > New repository**. Give it a name. Leave **Add a README** off, because this project has one.
 2. Choose **Private** or **Public**. The website's download and source links only work for visitors if it is public.
-3. If the repository isn't `zihad501501/rail-seat-helper`, put its address in `REPO_URL` in `web/src/lib/site.ts`.
+3. If the repository isn't `jooo28/RailPilot`, put its address in `REPO_URL` in `web/src/lib/site.ts`.
 
 ## 2. Upload the source
 
@@ -112,8 +112,14 @@ The Android and Windows apps work by themselves, without the website.
 
 ## Go back
 
-In Vercel, open an earlier deployment and choose **Promote to Production**. In Git, the website is a separate folder
-and the branch only adds to the existing tools, so reverting its merge restores the project as it was.
+**The website, straight away:** in Vercel, open the project's **Deployments**, find the last one that worked, and choose
+**Instant Rollback** or **Promote to Production** from its menu. Nothing is rebuilt. After an Instant Rollback, Vercel stops putting new pushes to
+`main` live until you undo the rollback or promote a deployment.
+
+**The code:** open the merged pull request on GitHub and press **Revert**, then merge the new pull request it makes. This keeps the
+history. It also puts back the older extension and Python tool in the `main` download, which a Vercel rollback doesn't.
+
+Then repeat the checks in step 11.
 
 ## Other hosts
 

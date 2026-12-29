@@ -1,6 +1,34 @@
 # RailPilot test report
 
-Release 1.0.0, run on 29 December 2026 on Linux with Node.js 22.24.0, Python 3.13.18 and Chromium. Each suite ran on a clean
+## Latest run: after the security fixes
+
+Run on 29 and 30 December 2026 on Windows 11 with Node.js 24.18.0, Python 3.12.0 and Chromium, on the source merged into `main` as
+`f27c033`. Dependencies were already installed. No test was skipped.
+
+| Check | Result |
+|---|---|
+| Website lint, types, production build and shared booking code | Passed |
+| Website unit tests | 50 passed |
+| Website browser tests, with the local agent | 92 passed |
+| Python tests | 202 passed: 194 unit and 8 integration |
+| Python lint (`ruff check src tests`) | Passed |
+| Extension unit tests | 62 passed |
+| Extension in a browser | 33 passed |
+| Extension with the website | All 8 steps passed |
+| Dashboard and log attacks fixed in the security review | Repeated. All refused |
+| `npm audit`, and the Python packages against the OSV database | No known vulnerabilities, apart from the test setup's own old `pip` |
+| Secrets in the Git history and the live website's scripts (Gitleaks) | None found |
+| Extension zips and the public GitHub download | Same as the folders in the source |
+| Windows app | Builds with the C# compiler in Windows, warnings as errors. Not started |
+| Android app | Not built this time: the Android SDK wasn't installed |
+
+**Live website**, https://raillpilot.vercel.app: 24 addresses, 12 in each language, opened at 1440 and 390 pixels wide. All
+loaded without errors, sideways scrolling or requests to other sites. The security headers, the extension download link, a
+five-digit year and an emptied opening time were checked there too.
+
+## First run: release 1.0.0
+
+Run on 29 December 2026 on Linux with Node.js 22.24.0, Python 3.13.18 and Chromium. Each suite ran on a clean
 copy of the final source with fresh installs, after the redesign and the new name. No test was skipped.
 
 ## Results
@@ -54,10 +82,9 @@ and desktop widths, and compared with the old design.
 | What | Why |
 |---|---|
 | The real railway site: sign-in, holding seats, OTP, payment, a ticket | This environment can't reach it, and it needs a person's account |
-| A live Vercel deployment | No Vercel account was available. The production build was run locally |
 | Chrome's question when connecting the extension | Tests can't press it. They start with that permission given |
 | Real phones, Safari, Firefox, Brave and Edge | Only Chromium was available. Phone layouts were tested by window size |
-| Running the rebuilt Android and Windows apps | They need a phone or emulator, and Windows. `android_app/test` was not run |
+| Running the Android and Windows apps | Android needs a phone or emulator, so `android_app/test` was not run. The Windows app was built but not started |
 
 `ruff check .` over the whole Python folder also reports long lines in older build and test scripts. The project's own
 check covers `src` and `tests`.

@@ -26,7 +26,7 @@ To use the apps, see [the guide](../README.md). This folder holds what they are 
 Requires **Python 3.12+** on Windows:
 
 ```powershell
-Set-Location "D:\Projects\railway ticketing\bdrailway_bot"
+Set-Location "path\to\RailPilot\bdrailway_bot"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python scripts\setup.py
@@ -64,7 +64,7 @@ bdrail config set-password
 ```powershell
 bdrail desktop
 ```
-This opens `..\windows_app\RailSeatHelper.exe`, which you can also double-click.
+This opens `..\windows_app\RailPilot.exe`, which you can also double-click. [Build it first](../windows_app/README.md).
 
 ### B. Local Web Dashboard (Simulation & Rehearsal UI)
 ```powershell
@@ -162,7 +162,7 @@ bdrail config show
 ## 6. Rebuilding All Platform Packages
 
 ```powershell
-Set-Location "D:\Projects\railway ticketing\bdrailway_bot"
+Set-Location "path\to\RailPilot\bdrailway_bot"
 .\.venv\Scripts\python.exe chrome_extension\tools\package_browsers.py
 .\.venv\Scripts\python.exe windows_app\build_windows_exe.py
 .\.venv\Scripts\python.exe android_app\build_apk.py
