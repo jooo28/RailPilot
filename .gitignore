@@ -1,0 +1,26 @@
+# Backups and anything private. bdrailway_bot/.gitignore covers the rest.
+backup-*.tar
+.env
+*.jks
+*.keystore
+*.password
+*.db
+__pycache__/
+.venv/
+.claude/
+
+# Generated files and local dependencies
+node_modules/
+.next/
+.vercel/
+out/
+dist/
+build/
+coverage/
+*.log
+
+# Old Android release binary
+/android_app/*.apk
+
+# Old Windows release binaries
+/windows_app/*.exe
