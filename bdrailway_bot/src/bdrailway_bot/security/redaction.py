@@ -8,13 +8,14 @@ SENSITIVE_PATTERNS = {
         re.compile(r"Authorization: Bearer [a-zA-Z0-9\-\._~+/]+=*"),
         r"Authorization: Bearer ********",
     ),
+    "telegram_token": (re.compile(r"\b(bot)?\d{6,12}:[A-Za-z0-9_-]{30,}"), r"\1********"),
     "nid": (
         re.compile(r"(?i)\b(nid|national\s*id)[\s\:\=]*(\d{6,13})(\d{4})\b"),
         r"\1 \2****",
     ),  # simplistic NID mask, will use function for logic
     "phone": (re.compile(r"(?i)\b(phone|mobile)[\s\:\=]*(01\d{5})(\d{4})\b"), r"\1 ********\3"),
     "bare_phone": (re.compile(r"(?<!\d)(?:\+?88)?01[3-9]\d{4}(\d{4})(?!\d)"), r"*******\1"),
-    "password": (re.compile(r"(?i)\b(password|pwd)[\s\:\=]*(\S+)\b"), r"\1 ********"),
+    "password": (re.compile(r"(?i)\b(password|pwd)[\s\:\='\"]*(\S+)\b"), r"\1 ********"),
     "otp": (re.compile(r"(?i)\b(otp|code)[\s\:\=]*(\d{4,6})\b"), r"\1 ****"),
     "card": (re.compile(r"\b(?:\d[ -]*?){13,16}\b"), r"****-****-****-****"),
     "cvv": (re.compile(r"(?i)\b(cvv|cvc)[\s\:\=]*(\d{3,4})\b"), r"\1 ***"),

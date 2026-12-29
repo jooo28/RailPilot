@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { BookingSettings, EngineKind, RunStatus, Source } from '@/engine/types';
+import { isClock, isDay } from '@/lib/time';
 
 /** A booking attempt, as far as this browser saw it. Only the user can say that they paid. */
 export interface AttemptRecord {
@@ -117,6 +118,10 @@ export const useApp = create<AppStore>()(persist((set) => ({
   skipHydration: true, // The server knows none of this, so it is loaded after the first paint.
   merge: (saved, current) => {
     const s = (saved ?? {}) as Partial<AppStore>;
-    return { ...current, ...s, trip: { ...current.trip, ...s.trip }, prefs: { ...current.prefs, ...s.prefs } };
+    const trip = { ...current.trip, ...s.trip };
+    // A date or time that can't be read would break every page that shows it, so it is asked for again.
+    if (!isDay(trip.date)) trip.date = '';
+    if (!isClock(trip.openTime)) trip.openTime = EMPTY_TRIP.openTime;
+    return { ...current, ...s, trip, prefs: { ...current.prefs, ...s.prefs } };
   },
 }));

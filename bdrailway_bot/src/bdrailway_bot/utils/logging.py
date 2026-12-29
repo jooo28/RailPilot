@@ -1,6 +1,7 @@
 """Logging utilities."""
 
 import sys
+import traceback
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -22,9 +23,15 @@ def setup_logging(log_level: str = "INFO", log_dir: Path = Path("logs")):
         record["message"] = redact_sensitive(record["message"])
         return True
 
-    log_format = (
-        "{time:YYYY-MM-DD HH:mm:ss.SSS} | {level:<8} | {name}:{function}:{line} | {message}"
-    )
+    line = "{time:YYYY-MM-DD HH:mm:ss.SSS} | {level:<8} | {name}:{function}:{line} | {message}\n"
+
+    def log_format(record):
+        """Writes tracebacks itself: loguru's own show variable values, even passwords."""
+        if not record["exception"]:
+            return line
+        trace = "".join(traceback.format_exception(*record["exception"]))
+        record["extra"]["trace"] = redact_sensitive(trace)
+        return line + "{extra[trace]}"
 
     logger.add(
         sys.stderr,

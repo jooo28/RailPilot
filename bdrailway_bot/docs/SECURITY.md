@@ -16,6 +16,11 @@ All loguru output is filtered through the `redaction` module.
 - Phone numbers are masked except the last 4 digits.
 - Passwords and OTPs are replaced with asterisks (`***`).
 
+Tracebacks are written without variable values, because those can hold a password.
+
+## Simulation Dashboard
+`bdrail dashboard` has no sign-in. It accepts changes only from its own pages, and answers only to an IP address, `localhost` or the name given with `--host`. Keep the default `127.0.0.1`: on any other address, everyone on the network can use it.
+
 ## Session Security
 Cookies and tokens must be invalidated on failure and not reused across stale sessions. Browser profiles (if Playwright is used) must be stored in secure, restricted directories.
 
