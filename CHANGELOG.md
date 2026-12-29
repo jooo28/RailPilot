@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Security
+- The simulation dashboard refuses requests from other websites and unknown host names, no longer puts saved text in as
+  HTML, sends security headers and checks the files it loads from a CDN.
+- Log files no longer receive variable values from tracebacks, or the Telegram bot token.
+- The website's policy also blocks inline event handlers, frames and workers.
+- Higher minimum versions of `jinja2`, `python-multipart` and `python-dotenv`.
+
+### Fixed
+- Typing a year of more than four digits, or emptying the time tickets open, made most app pages stop working until the
+  site's saved data was cleared. The Connect page and its extension download went with them. Bad values that were already
+  saved are now repaired when the app opens.
+
 ## 1.0.0 (29 December 2026)
 
 First release as **RailPilot**. Before this, the project was called Rail Seat Helper.

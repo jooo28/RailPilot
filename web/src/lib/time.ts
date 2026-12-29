@@ -13,6 +13,9 @@ function format(locale: Locale, options: Intl.DateTimeFormatOptions, ms: number,
 
 /** A journey date is a calendar day, not a moment, so it is read as UTC and shown as UTC. */
 const day = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+/** Browsers let people type years of five or six digits, which are not real journey dates and can't be shown. */
+export const isDay = (iso: string) => /^\d{4}-\d{2}-\d{2}$/.test(iso) && Number.isFinite(day(iso));
+export const isClock = (hhmm: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(hhmm);
 export const dateShort = (l: Locale, iso: string) => format(l, { weekday: 'short', day: 'numeric', month: 'short' }, day(iso), 'UTC');
 export const dateLong = (l: Locale, iso: string) => format(l, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, day(iso), 'UTC');
 export const dayParts = (l: Locale, iso: string) => ({

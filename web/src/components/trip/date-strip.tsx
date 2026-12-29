@@ -6,7 +6,7 @@ import { fmt } from '@/i18n/config';
 import { useT } from '@/i18n/context';
 import { cx } from '@/lib/cx';
 import { useNow } from '@/lib/hooks';
-import { addDays, dateLong, dayParts, moment } from '@/lib/time';
+import { addDays, dateLong, dayParts, isDay, moment } from '@/lib/time';
 import { saleState } from '@/lib/trip';
 import { inputClass } from '../ui/field';
 import { Skeleton } from '../ui/bits';
@@ -42,8 +42,8 @@ export function DateStrip({ value, openTime, onChange }: { value: string; openTi
         })}
       </div>
       <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-soft">{key('bg-good', t.trip.openNow)}{key('bg-signal', t.trip.opensNext)}{key('bg-line-strong/40', t.trip.opensLater)}</div>
-      <p className="mt-3 text-sm text-soft">{value ? <><span className="font-medium text-ink">{dateLong(locale, value)}</span>{state === 'past' ? `, ${t.home.passed}` : state === 'open' ? `, ${t.trip.onSaleNow}` : `. ${fmt(t.trip.opensOn, { when: moment(locale, SeatCore.openingTime(value, openTime)) })}`}</> : t.trip.dateHint}</p>
-      <label className="mt-3 flex items-center justify-between gap-3 text-sm"><span>{t.trip.otherDate}</span><input type="date" min={today} value={value} onChange={(e) => { if (e.target.value) onChange(e.target.value); }} className={cx(inputClass(), 'nums !min-h-10 !w-auto !text-sm')} /></label>
+      <p className="mt-3 text-sm text-soft">{value ? <><span className="font-medium text-ink">{dateLong(locale, value)}</span>{state === 'past' ? `, ${t.home.passed}` : state === 'open' ? `, ${t.trip.onSaleNow}` : state === 'unknown' ? '' : `. ${fmt(t.trip.opensOn, { when: moment(locale, SeatCore.openingTime(value, openTime)) })}`}</> : t.trip.dateHint}</p>
+      <label className="mt-3 flex items-center justify-between gap-3 text-sm"><span>{t.trip.otherDate}</span><input type="date" min={today} max="9999-12-31" value={value} onChange={(e) => { if (isDay(e.target.value)) onChange(e.target.value); }} className={cx(inputClass(), 'nums !min-h-10 !w-auto !text-sm')} /></label>
     </div>
   );
 }

@@ -22,8 +22,10 @@ class TelegramNotifier:
                 payload = {"chat_id": self.chat_id, "text": message, "parse_mode": "Markdown"}
                 response = await client.post(self._api_url, json=payload, timeout=10.0)
                 response.raise_for_status()
-        except Exception as e:
-            self._logger.error(f"Failed to send Telegram message: {str(e)}")
+        except httpx.HTTPStatusError as e:
+            self._logger.error(f"Telegram refused the message: HTTP {e.response.status_code}")
+        except Exception as e:  # The error's own text can hold the address, and so the bot token.
+            self._logger.error(f"Failed to send Telegram message: {type(e).__name__}")
 
     async def notify_match_found(
         self, train: str, cls: str, seats: int, date: str, from_st: str, to_st: str

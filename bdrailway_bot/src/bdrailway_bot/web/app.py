@@ -1,12 +1,13 @@
 import asyncio
+import ipaddress
 from datetime import date as date_type
 from pathlib import Path
 from typing import Literal
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 import uvicorn
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
@@ -36,7 +37,9 @@ from bdrailway_bot.utils.logging import get_logger
 from bdrailway_bot.utils.time import now_bd, to_bd
 
 # The dashboard only ever runs against MockRailwayClient: live access does not exist yet.
-app = FastAPI(title="RailPilot dashboard (simulation)")
+app = FastAPI(
+    title="RailPilot dashboard (simulation)", docs_url=None, redoc_url=None, openapi_url=None
+)
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 templates.env.filters["bd_time"] = lambda dt: to_bd(dt).strftime("%Y-%m-%d %H:%M")
@@ -46,8 +49,66 @@ CONFIG_PATH = DEFAULT_CONFIG_PATH
 PREFS_PATH = DEFAULT_PREFERENCES_PATH
 CHECKOUT_PATH = "/payment/checkout"
 
+BOOTSTRAP = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/"
+ICONS = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/"
+SECURITY_HEADERS = {
+    # The templates use inline scripts and handlers, so those must be allowed.
+    "Content-Security-Policy": "; ".join(
+        [
+            "default-src 'self'",
+            f"script-src 'self' 'unsafe-inline' {BOOTSTRAP}",
+            f"style-src 'self' 'unsafe-inline' {BOOTSTRAP} {ICONS}",
+            f"font-src 'self' {ICONS}",
+            "img-src 'self' data:",
+            "object-src 'none'",
+            "base-uri 'none'",
+            "form-action 'self'",
+            "frame-ancestors 'none'",
+        ]
+    ),
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    # Not "no-referrer": browsers would then send "Origin: null" with the dashboard's own forms.
+    "Referrer-Policy": "same-origin",
+    "Cache-Control": "no-store",
+}
+allowed_names = {"localhost"}  # run_dashboard adds the name given with --host.
+
 HUNT_CHECKS = 3  # simulated sold-out checks before seats "open"
 HUNT_INTERVAL_SECONDS = 2
+
+
+def _is_our_address(host: str) -> bool:
+    """True for an IP address or a known name. DNS rebinding always arrives under another name."""
+    try:
+        name = urlsplit(f"//{host}").hostname or ""
+        if name in allowed_names:
+            return True
+        ipaddress.ip_address(name)
+        return True
+    except ValueError:
+        return False
+
+
+def _is_own_page(request: Request) -> bool:
+    """Browsers name the sending page in Origin. Programs such as curl send neither header."""
+    origin = request.headers.get("origin")
+    if origin is not None:
+        return origin in (f"{scheme}://{request.headers['host']}" for scheme in ("http", "https"))
+    return request.headers.get("sec-fetch-site", "same-origin") in ("same-origin", "none")
+
+
+@app.middleware("http")
+async def guard(request: Request, call_next):
+    """Any website can send requests to this computer, so only the dashboard's own pages may act."""
+    if not _is_our_address(request.headers.get("host", "")):
+        reply = PlainTextResponse("Unknown address", 403)
+    elif request.method not in ("GET", "HEAD") and not _is_own_page(request):
+        reply = PlainTextResponse("This request came from another website", 403)
+    else:
+        reply = await call_next(request)
+    reply.headers.update(SECURITY_HEADERS)
+    return reply
 
 
 class DashboardState:
@@ -536,4 +597,5 @@ def run_dashboard(host="127.0.0.1", port=8000, config_path: Path | None = None):
     if config_path:
         CONFIG_PATH = config_path
         PREFS_PATH = config_path.parent / "preferences.yaml"
+    allowed_names.add(host.lower())
     uvicorn.run(app, host=host, port=port)
