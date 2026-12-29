@@ -38,7 +38,7 @@ from bdrailway_bot.utils.exceptions import (
 from bdrailway_bot.utils.logging import get_logger
 from bdrailway_bot.utils.time import now_bd
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 LOG_LINES = 40
 MIN_POLL_SECONDS = 10  # The railway limits how often it may be asked.
 RATE_LIMIT_SECONDS = 120

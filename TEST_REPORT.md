@@ -1,30 +1,38 @@
 # RailPilot test report
 
-## Latest run: after the security fixes
+## Latest run: release 1.0.1
 
-Run on 29 and 30 December 2026 on Windows 11 with Node.js 24.18.0, Python 3.12.0 and Chromium, on the source merged into `main` as
-`f27c033`. Dependencies were already installed. No test was skipped.
+Run on 30 December 2026 on Windows 11 with Node.js 24.18.0, Python 3.12.0 and Chromium, on the 1.0.1 source. Dependencies were
+already installed. No test was skipped.
 
 | Check | Result |
 |---|---|
 | Website lint, types, production build and shared booking code | Passed |
 | Website unit tests | 50 passed |
-| Website browser tests, with the local agent | 92 passed |
+| Website browser tests, with the local agent | 92 passed, 2 of them when run again (see below) |
 | Python tests | 202 passed: 194 unit and 8 integration |
 | Python lint (`ruff check src tests`) | Passed |
 | Extension unit tests | 62 passed |
-| Extension in a browser | 33 passed |
-| Extension with the website | All 8 steps passed |
+| Extension in a browser | 33 passed, 2 of them when run again (see below) |
+| Extension with the website | All 8 steps passed, with a changed test date (see below) |
 | Dashboard and log attacks fixed in the security review | Repeated. All refused |
 | `npm audit`, and the Python packages against the OSV database | No known vulnerabilities, apart from the test setup's own old `pip` |
 | Secrets in the Git history and the live website's scripts (Gitleaks) | None found |
 | Extension zips and the public GitHub download | Same as the folders in the source |
-| Windows app | Builds with the C# compiler in Windows, warnings as errors. Not started |
+| Windows app | Built from the same source on 29 December with the C# compiler in Windows, warnings as errors. Not started |
 | Android app | Not built this time: the Android SDK wasn't installed |
 
 **Live website**, https://raillpilot.vercel.app: 24 addresses, 12 in each language, opened at 1440 and 390 pixels wide. All
 loaded without errors, sideways scrolling or requests to other sites. The security headers, the extension download link, a
 five-digit year and an emptied opening time were checked there too.
+
+**Tests that were run again.** The computer was short of memory. The agent took longer than the 15 seconds its two website tests allow,
+and the test browser crashed in two extension tests. In a second full website run, one accessibility test also ran out of time. Each passed when run
+alone, with no change to the code. The same website tests all passed in one run on 29 December, before the version number changed.
+
+**A test that depends on the time of day.** `tests/web_e2e.py` makes up an opening time of two minutes ago. Between midnight and
+08:00 in Bangladesh it stops at the seat plan, because the extension rightly doesn't treat the newest date as on sale before 08:00. It was run at night here,
+with a date that was on sale. Run it as it is between 08:00 and midnight.
 
 ## First run: release 1.0.0
 

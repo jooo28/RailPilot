@@ -21,7 +21,7 @@ If you already have the repository, skip to step 3.
 Unzip the release, open a terminal in the `RailPilot` folder, and use your own repository's address:
 
 ```bash
-git init -b main && git add . && git commit -m "RailPilot 1.0.0"
+git init -b main && git add . && git commit -m "RailPilot 1.0.1"
 ```
 
 ```bash
